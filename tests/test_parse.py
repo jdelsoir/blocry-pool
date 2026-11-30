@@ -529,3 +529,40 @@ def test_real_all_weeks_dating(real):
     # Sheet order is chronological.
     ordered = [st for _, _, st, _ in stats["starts"]]
     assert ordered == sorted(ordered)
+
+
+_hspec = importlib.util.spec_from_file_location("health_check", ROOT / "scripts" / "health_check.py")
+HEALTH = importlib.util.module_from_spec(_hspec)
+_hspec.loader.exec_module(HEALTH)
+
+NOV_NAMES = ["Semaine du 9 au 15 novembre", "Semaine du 16 au 22 novembre",
+             "Semaine du 23 au 29 novembr"]
+
+
+def test_title_start_day_off_by_one_uses_end_date(tmp_path):
+    # 29 Nov 2026 is a Sunday: the week really is Monday 30 Nov to Sunday 6 Dec.
+    wb = _weeks_wb(NOV_NAMES + ["Semaine du 29 nov au 6 déc"])
+    wb.worksheets[-1]["D1"] = "Horaire du 29 nov au 6 décembre"
+    data, _ = run(tmp_path, wb, today="2026-11-30")
+    assert [w["start"] for w in data["weeks"]] == ["2026-11-23", "2026-11-30"]
+    msgs = [w["msg"] for w in data["warnings"]]
+    assert any("taken from the end date" in m for m in msgs)
+    assert not any(k in m.lower() for m in msgs for k in HEALTH.STRUCTURAL)
+
+
+def test_old_week_appended_out_of_order_is_ignored(tmp_path):
+    wb = _weeks_wb(BASE_NAMES + ["Semaine du 12 au 18 octobre", "Semaine du 19 au 25 octobre"]
+                   + NOV_NAMES + ["Semaine du 12 au 18 octobre ", "Semaine du 30 nov au 6 déc"])
+    wb.worksheets[-2]["E10"] = 3  # stray copy differs from the real week
+    data, stats = run(tmp_path, wb, today="2026-11-30")
+    assert [w["start"] for w in data["weeks"]] == ["2026-11-23", "2026-11-30"]
+    assert not any("order broken" in w["msg"] or "far from" in w["msg"] for w in data["warnings"])
+    assert any("ignored" in s[2] for s in stats["skipped"])
+    full, _ = run(tmp_path, wb, today="2026-11-30", all_weeks=True)
+    assert slot(week(full, "2026-10-12"), "2026-10-12", "10:00") is None
+    assert any("out of order, ignored" in w["msg"] for w in full["warnings"])
+
+
+def test_end_date_fallback_stays_behind_start_interpretation():
+    cands = dict(ps.title_candidates(ps.parse_title("Horaire du 29 nov au 6 décembre"), range(2025, 2028)))
+    assert cands[dt.date(2027, 11, 29)] == 0 and cands[dt.date(2026, 11, 30)] == 2

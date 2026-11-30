@@ -86,6 +86,8 @@ Rules:
 2. Row-2 datetimes, when present, win.
 3. Year: choose the year making the start date a Monday; if several candidates, the one closest to (and consistent with) the neighbouring sheets in sheet order, anchored on `today` for the last sheet. Never produce a week whose start is not a Monday; warn and skip instead.
 4. Title end date that disagrees with start+6 days: trust the start, warn.
+5. Start day off by one (seen: `du 29 nov au 6 décembre` for the week of Monday 30 November): the end date, when it is a Sunday, gives a fallback start (end minus 6 days). It ranks behind every start interpretation, so it only wins when those land in an implausible year. Info warning, not structural.
+6. An old week placed after newer sheets (a stale copy of a past tab, seen: `Semaine du 12 au 18 octobre` after the 23 November tab) and starting before the published window is ignored: it neither replaces the earlier sheet of that week nor breaks the order checks. Its warning appears only with `--all-weeks`.
 
 ## App requirements (from the approved prototype `.local/prototype.src.html`, version 4)
 

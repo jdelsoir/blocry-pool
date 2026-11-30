@@ -124,7 +124,8 @@ class Warnings:
     def __init__(self):
         self.items: list[dict] = []
 
-    def add(self, sheet, msg, date=None, t=None, sheet_index=None, surface=None):
+    def add(self, sheet, msg, date=None, t=None, sheet_index=None, surface=None, quiet=False):
+        """quiet: only reported with --all-weeks (no effect on the published window)."""
         self.items.append({
             "sheet": sheet,
             "date": date.isoformat() if isinstance(date, dt.date) else date,
@@ -132,6 +133,7 @@ class Warnings:
             "msg": msg,
             "_idx": sheet_index,
             "_surface": surface,
+            "_quiet": quiet,
         })
 
 
@@ -380,7 +382,22 @@ def title_candidates(p, years):
                 continue
             if d.weekday() == 0:
                 out.append((d, prio))
-    return out
+    # Fallback from the end date (a Sunday), for titles whose start day is off by one,
+    # e.g. 'du 29 nov au 6 decembre' for the week of Monday 30 November. Priority 2 keeps
+    # it behind every start interpretation; neighbours and the date range decide.
+    end_month = em or (sm if sm and ed >= sd else (sm % 12 + 1 if sm else None))
+    if end_month:
+        for y in yrs:
+            try:
+                end = dt.date(y, end_month, ed)
+            except ValueError:
+                continue
+            if end.weekday() == 6:
+                out.append((end - dt.timedelta(days=6), 2))
+    best = {}
+    for d, prio in out:
+        best[d] = min(prio, best.get(d, prio))
+    return sorted(best.items())
 
 
 def day_label_info(ws, grid, merged):
@@ -633,6 +650,19 @@ def parse_workbook(path, today: dt.date, all_weeks=False, last_modified=None, no
     # costs one order penalty instead of dragging every earlier sheet into another year.
     datable = [s for s in sheets if s["ok"]]
     choose_starts(datable, today)
+    # An old week appended after newer ones (a stale copy of a past tab) cannot change the
+    # published window: ignore it instead of failing on order, and keep the earlier sheet.
+    window_start = monday_of(today) - dt.timedelta(days=7)
+    in_order = []
+    for s in datable:
+        if in_order and s["start"] <= in_order[-1]["start"] and s["start"] < window_start:
+            s["ok"] = False
+            s["skip"] = "old week out of order, ignored"
+            warn.add(s["name"], f"old week {s['start']} placed after {in_order[-1]['name']!r}: out of order, ignored",
+                     sheet_index=s["idx"], quiet=True)
+            continue
+        in_order.append(s)
+    datable = in_order
     for prev, cur in zip(datable, datable[1:]):
         a, b = prev["start"], cur["start"]
         if b <= a:
@@ -659,7 +689,9 @@ def parse_workbook(path, today: dt.date, all_weeks=False, last_modified=None, no
         p = s.get("parsed")
         if p and s["source"] != "row2-dates":
             end = start + dt.timedelta(days=6)
-            if p["ed"] != end.day or (p["em"] and p["em"] != end.month):
+            if p["sd"] != start.day:
+                warn.add(name, f"title start day {p['sd']} is off by one, start {start} taken from the end date", date=start, sheet_index=s["idx"])
+            elif p["ed"] != end.day or (p["em"] and p["em"] != end.month):
                 warn.add(name, f"title end date (day {p['ed']}, month {p['em']}) disagrees with start + 6 days ({end}), start trusted", date=start, sheet_index=s["idx"])
         try:
             week = build_week(s, start, warn)
@@ -672,7 +704,6 @@ def parse_workbook(path, today: dt.date, all_weeks=False, last_modified=None, no
             warn.add(name, f"duplicate week {start}, keeping this later sheet over {weeks_by_start[start][1]['sheet']!r}", date=start, sheet_index=s["idx"])
         weeks_by_start[start] = (s["idx"], week)
 
-    window_start = monday_of(today) - dt.timedelta(days=7)
     weeks = []
     kept_idx = set()
     for start in sorted(weeks_by_start):
@@ -687,6 +718,8 @@ def parse_workbook(path, today: dt.date, all_weeks=False, last_modified=None, no
     for w in warn.items:
         i = w.pop("_idx")
         surface = w.pop("_surface")
+        if w.pop("_quiet") and not all_weeks:
+            continue
         # Dating problems near the window are always shown: they can explain missing weeks.
         surfaced = surface is not None and any(j >= first_kept or j in recent for j in surface)
         if all_weeks or i is None or i in kept_idx or (i >= first_kept and not sheets[i]["ok"]) or surfaced:
