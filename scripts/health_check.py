@@ -22,8 +22,9 @@ TZ = ZoneInfo("Europe/Brussels")
 DEADLINE_WEEKDAY = 4  # Friday
 DEADLINE_HOUR = 12
 STALE_DAYS = 8
-# Runs are planned at most 9 h apart; GitHub often starts them 3 to 4 h late, so a longer gap means a skipped run.
-RUN_GAP_HOURS = 15
+# Runs are planned at most 9 h apart, but GitHub often starts them hours late and drops several
+# in a row. Only alert when a whole day passes without a scheduled run.
+RUN_GAP_HOURS = 26
 STRUCTURAL = ("skipped", "order broken", "parse error", "not a monday", "far from", "far ahead", "grid has")
 
 

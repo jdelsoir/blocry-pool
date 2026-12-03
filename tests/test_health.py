@@ -51,6 +51,7 @@ def test_missing_data_file():
 def test_previous_run_gap():
     d, now = data(["2026-09-28"]), at("2026-10-01T10:00:00+02:00")
     assert check(d, now, True, True, "2026-09-30T19:20:00Z") == []
-    p = check(d, now, True, True, "2026-09-30T14:20:00Z")
+    assert check(d, now, True, True, "2026-09-30T08:20:00Z") == []   # 23.7 h: several dropped slots, no alert
+    p = check(d, now, True, True, "2026-09-30T05:00:00Z")            # 27 h
     assert any("late or skipped" in x for x in p)
     assert check(d, now, True, True, "not a date") == []
