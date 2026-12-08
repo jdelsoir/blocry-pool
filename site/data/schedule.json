@@ -1,9 +1,9 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T15:23:06Z",
+ "generatedAt": "2026-12-08T15:30:22Z",
  "source": {
-  "lastModified": "2026-12-07T13:06:35Z",
-  "sheetCount": 84,
+  "lastModified": "2026-12-08T10:31:05Z",
+  "sheetCount": 87,
   "url": "https://csblocry.be/piscines/"
  },
  "weeks": [
@@ -1840,6 +1840,283 @@
        "l50": 2
       }
      ]
+    }
+   ]
+  },
+  {
+   "start": "2026-12-14",
+   "title": "Horaire du 14 au 20 décembre",
+   "sheet": "Semaine du 14 au 20 dec",
+   "days": [
+    {
+     "date": "2026-12-14",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "15:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 15h30 à 15h45"
+      },
+      {
+       "t": "18:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 18h30 à 18h45"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "16:00",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de configuration de 16h à 16h20"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "16:00",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de configuration de 16h à 16h20"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "closed": null,
+     "slots": []
+    },
+    {
+     "date": "2026-12-20",
+     "closed": null,
+     "slots": []
+    }
+   ]
+  },
+  {
+   "start": "2026-12-21",
+   "title": "Horaire du 21 au 27 décembre",
+   "sheet": "Semaine du 21 au 27 déc",
+   "days": [
+    {
+     "date": "2026-12-21",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "closed": "FERMETURE",
+     "slots": []
+    },
+    {
+     "date": "2026-12-26",
+     "closed": null,
+     "slots": []
+    },
+    {
+     "date": "2026-12-27",
+     "closed": null,
+     "slots": []
+    }
+   ]
+  },
+  {
+   "start": "2026-12-28",
+   "title": "Horaire du 28 déc au 3 janv",
+   "sheet": "Semaine du 28 déc au 3 janv",
+   "days": [
+    {
+     "date": "2026-12-28",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-30",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      },
+      {
+       "t": "17:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "Changement de 17h30 à 17h50"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "closed": null,
+     "slots": [
+      {
+       "t": "08:30",
+       "l25": 0,
+       "l50": 0,
+       "change": "changement de 8h40 à 9h"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-01",
+     "closed": "FERMETURE",
+     "slots": []
+    },
+    {
+     "date": "2027-01-02",
+     "closed": null,
+     "slots": []
+    },
+    {
+     "date": "2027-01-03",
+     "closed": null,
+     "slots": []
     }
    ]
   }
